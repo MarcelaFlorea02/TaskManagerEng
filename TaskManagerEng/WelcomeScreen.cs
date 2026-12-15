@@ -6,5 +6,11 @@ namespace TaskManagerEng
         {
             InitializeComponent();
         }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            var dashboardScreen = new DashboardScreen();
+            dashboardScreen.ShowDialog(); 
+        }
     }
 }

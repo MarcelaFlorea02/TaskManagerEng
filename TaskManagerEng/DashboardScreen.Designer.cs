@@ -103,6 +103,7 @@
             Controls.Add(label1);
             Name = "DashboardScreen";
             Text = "DashboardScreen";
+            Load += DashboardScreen_Load;
             ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
             ResumeLayout(false);
             PerformLayout();
