@@ -11,7 +11,7 @@ namespace TaskManagerEng
 {
     public partial class DashboardScreen : Form
     {
-        private const string ConnectionString = "Server=;Database=;Trusted_Connection=true;TrustServerCertificate=true";
+        private const string ConnectionString = "Server=MARCELA\\SQLEXPRESS2;Database=ToDoDbEng;Trusted_Connection=true;TrustServerCertificate=true";
         public DashboardScreen()
         {
             InitializeComponent();
@@ -67,5 +67,14 @@ namespace TaskManagerEng
             }
         }
 
+        private void button1_Click(object sender, EventArgs e)
+        {
+            DataTable tasks = (DataTable)dataGridView1.DataSource;
+            DataTable categories = (DataTable)((DataGridViewComboBoxColumn)dataGridView1.Columns["CategoryId"]).DataSource;
+
+            using AddScreen addForm = new AddScreen(ConnectionString, categories, tasks);
+            addForm.ShowDialog(this);
+
+        }
     }
 }
