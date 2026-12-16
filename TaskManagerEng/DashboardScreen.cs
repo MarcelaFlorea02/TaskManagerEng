@@ -76,5 +76,44 @@ namespace TaskManagerEng
             addForm.ShowDialog(this);
 
         }
+
+        private void button3_Click(object sender, EventArgs e)
+        {
+            if (dataGridView1.CurrentRow?.DataBoundItem is not DataRowView task)
+            {
+                MessageBox.Show("Select a task to delete.");
+                return;
+            }
+
+            if (MessageBox.Show("Delete the selected task?", "Delete task", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            {
+                return;
+            }
+
+            try
+            {
+                using SqlConnection connection = new SqlConnection(ConnectionString);
+                using SqlCommand command = new SqlCommand("DELETE FROM Tasks WHERE Id = @Id", connection);
+                command.Parameters.Add("@Id", SqlDbType.Int).Value = task["Id"];
+
+                connection.Open();
+                if (command.ExecuteNonQuery() == 0)
+                {
+                    MessageBox.Show("The task was not found in the database.");
+                    return;
+                }
+
+                task.Row.Table.Rows.Remove(task.Row);
+            }
+            catch (SqlException ex)
+            {
+                MessageBox.Show($"Could not delete the task: {ex.Message}");
+            }
+            catch (InvalidOperationException ex)
+            {
+                MessageBox.Show($"Could not delete the task: {ex.Message}");
+            }
+
+        }
     }
 }
