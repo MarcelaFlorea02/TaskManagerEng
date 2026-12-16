@@ -1,0 +1,1 @@
+Server=YOUR_SERVER\YOUR_INSTANCE;Database=ToDoDbEng;Trusted_Connection=true;TrustServerCertificate=true

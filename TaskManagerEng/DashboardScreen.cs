@@ -11,10 +11,16 @@ namespace TaskManagerEng
 {
     public partial class DashboardScreen : Form
     {
-        private const string ConnectionString = "Server=MARCELA\\SQLEXPRESS2;Database=ToDoDbEng;Trusted_Connection=true;TrustServerCertificate=true";
+        private readonly string ConnectionString = string.Empty;
+
         public DashboardScreen()
         {
             InitializeComponent();
+        }
+
+        public DashboardScreen(string connectionString) : this()
+        {
+            ConnectionString = connectionString;
         }
 
         private void DashboardScreen_Load(object sender, EventArgs e)
