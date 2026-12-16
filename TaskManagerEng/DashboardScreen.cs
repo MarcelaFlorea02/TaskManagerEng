@@ -115,5 +115,32 @@ namespace TaskManagerEng
             }
 
         }
+
+        private void button2_Click(object sender, EventArgs e)
+        {
+            dataGridView1.EndEdit();
+
+            if (dataGridView1.CurrentRow?.DataBoundItem is not DataRowView task)
+            {
+                return;
+            }
+
+            task.EndEdit();
+
+            using SqlConnection connection = new SqlConnection(ConnectionString);
+            using SqlCommand command = new SqlCommand(
+                "UPDATE Tasks SET Title = @Title, Description = @Description, CategoryId = @CategoryId, DueDate = @DueDate, IsCompleted = @IsCompleted WHERE Id = @Id", connection);
+            command.Parameters.Add("@Title", SqlDbType.VarChar, 200).Value = task["Title"];
+            command.Parameters.Add("@Description", SqlDbType.VarChar, 1000).Value = task["Description"];
+            command.Parameters.Add("@CategoryId", SqlDbType.Int).Value = task["CategoryId"];
+            command.Parameters.Add("@DueDate", SqlDbType.Date).Value = task["DueDate"];
+            command.Parameters.Add("@IsCompleted", SqlDbType.Bit).Value = task["IsCompleted"];
+            command.Parameters.Add("@Id", SqlDbType.Int).Value = task["Id"];
+
+            connection.Open();
+            command.ExecuteNonQuery();
+            task.Row.AcceptChanges();
+
+        }
     }
 }
